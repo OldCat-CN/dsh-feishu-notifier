@@ -38,6 +38,8 @@ pnpm pack:check
 - `lib/index.js`：Node/Cordis Loader 入口；
 - `lib/client.js`：Web 浏览器插件入口。
 
+**`lib/` 已纳入版本库**，用于 GitHub 直装时免构建。修改 `src/` 后必须运行 `pnpm run build` 并把生成的 `lib/` 一并提交；`pnpm install` 不再自动构建（没有 `prepare` 脚本），发布/打包时由 `prepack` 自动构建。
+
 ## 从 npm 安装
 
 将插件发布到 npm 后，用户可以直接使用以下命令安装到 `web` Profile：
@@ -75,7 +77,7 @@ pnpm dsh --profile web
 pnpm dsh plugin --profile demo add github:blooming-fang/dsh-feishu-notifier
 ```
 
-从 GitHub 安装时会执行 `prepare` 构建插件。只应安装可信仓库中的代码；pnpm 可能要求在 Profile 的 workspace 配置中加入 `allowBuilds` 授权。
+仓库已内置构建好的 `lib/`，并且没有 `prepare` 脚本，所以 GitHub 直装**不会编译**、不需要 `allowBuilds` 授权，也不会安装插件自身的 devDependencies；安装后即可直接使用。只应安装可信仓库中的代码。
 
 ## 通知事件
 
@@ -118,6 +120,12 @@ Webhook 属于敏感设置（Config 中声明为 `role('secret')`），保存后
 
 
 ## 从旧版本升级
+
+### 从 0.3.12 升级到 0.3.13
+
+- 打包方式变更：`lib/` 纳入版本库，移除 `prepare`，构建改由 `prepack` 在打包/发布时执行。因此 `github:` 直装不再编译、不再需要 `allowBuilds` 授权，也不会安装插件自身的 devDependencies。
+- 对使用者没有 API 或通知行为变化，安装后仍按原方式配置 Webhook。
+- 贡献者注意：修改 `src/` 后需运行 `pnpm run build`，并把生成的 `lib/` 一并提交。
 
 ### 从 0.3.8 升级到 0.3.12
 
