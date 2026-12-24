@@ -1,6 +1,6 @@
 {
   "name": "dsh-feishu-notifier",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "在智能体请求批准、等待你回答或一轮对话结束时，向飞书自定义机器人推送 Markdown 卡片通知，卡片会显示所属会话名称，长输出会自动拆成多条连续卡片发送；Webhook 以密钥形式保存在 DSH 设置中，可在设置页就地发送测试消息。",
   "icon": "./icon.svg",
   "license": "MIT",
@@ -15,7 +15,8 @@
   "type": "module",
   "packageManager": "pnpm@11.7.0",
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.5"
   },
   "main": "lib/index.js",
   "exports": {
@@ -62,27 +63,29 @@
     "pack:check": "pnpm pack --dry-run"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-settings": "^0.2.0-rc.1"
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.5"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.18.4"
+    "@deepseek-ai/schemastery": "^3.20.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-agent": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-api-remotes": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-host-webserver": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-session": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-settings": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-user-approval": "^0.2.0-rc.1",
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-agent": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-api-remotes": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-session": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.5",
+    "@deepseek-ai/dsh-user-approval": "^0.3.0-rc.5",
     "@types/node": "^26.4.0",
-    "@types/react": "^18.3.1",
-    "react": "^18.2.0",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "semver": "^7.8.5",
     "tsdown": "^0.22.2",
     "typescript": "^6.0.3"

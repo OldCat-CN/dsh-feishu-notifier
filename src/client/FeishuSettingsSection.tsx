@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type {
   ConfigForm,
   ConfigFormSnapshot,

@@ -6,7 +6,7 @@
 
 ## 使用要求
 
-- DeepSeek Harness `0.2.0-rc.1` 或兼容版本。
+- DeepSeek Harness `0.3.0-rc.5` 或兼容版本（`0.3.x`）。
 - Node.js `22.19+`。
 - 在 Web 设置中配置飞书自定义机器人 Webhook。
 
@@ -120,6 +120,13 @@ Webhook 属于敏感设置（Config 中声明为 `role('secret')`），保存后
 
 
 ## 从旧版本升级
+
+### 从 0.3.13 升级到 0.3.14
+
+- 适配 DeepSeek Harness `0.3.0-rc.5`：新增 `engines.dsh: ^0.3.0-rc.5`；`@deepseek-ai/dsh-settings` peer 与各 `@deepseek-ai/dsh-*` devDependencies 同步升级到 `0.3.0-rc.5`；`@deepseek-ai/cordis` 升级到 `^4.2.1`，`@deepseek-ai/schemastery` 升级到 `^3.20.1`。
+- 客户端插件适配 React 19.3：`react`/`react-dom` 升到 `^19.3.1`，`@types/react`/`@types/react-dom` 升到 `~19.3`；改用推荐入口 `@deepseek-ai/dsh-client-ui-primitives/client` 与 `@deepseek-ai/dsh-client-ui-slots/client`（对外部依赖的声明同步更新）。
+- 不再兼容 DSH `0.2.x`；升级后需重装插件并重启 DSH。
+- `scripts/smoke.mjs` 增加 `engines.dsh` 兼容性断言：接纳 `0.3.0-rc.5`、拒绝下一主版本。
 
 ### 从 0.3.12 升级到 0.3.13
 

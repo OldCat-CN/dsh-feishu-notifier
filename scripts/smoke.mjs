@@ -11,16 +11,27 @@ const check = (label, cond) => {
 const tick = () => new Promise(resolve => setTimeout(resolve, 0))
 
 // ------------------------------------------------------- DSH compatibility
-// DSH 0.2.0-rc.1 denies a plugin whose package.json declares a
-// `@deepseek-ai/dsh` or `@deepseek-ai/dsh-*` peer range that the running
-// runtime version does not satisfy (`evaluatePluginCompatibility` in
-// dsh-app-boot), so a stale range fails at startup with no code-level symptom.
-// Mirror that gate here, against the DSH version this build was compiled for.
+// DSH denies a plugin whose manifest does not admit the running runtime:
+// `engines.dsh` decides alone when present, otherwise every
+// `@deepseek-ai/dsh` / `@deepseek-ai/dsh-*` peer range must match
+// (`evaluatePluginCompatibility` in dsh-app-boot). Mirror that gate here,
+// against the DSH version this build was compiled for.
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const DSH_RUNTIME = manifest.devDependencies['@deepseek-ai/dsh-settings'].replace(/^[~^]/, '')
 
 check('manifest declares a concrete dsh runtime version to check against',
   /^\d+\.\d+\.\d+/.test(DSH_RUNTIME))
+
+const enginesDsh = manifest.engines?.dsh
+check('manifest declares engines.dsh for the supported runtime range',
+  typeof enginesDsh === 'string' && /^[\^~]?\d+\.\d+\.\d+/.test(enginesDsh))
+if (typeof enginesDsh === 'string') {
+  check(`engines.dsh ${enginesDsh} admits dsh ${DSH_RUNTIME}`,
+    satisfies(DSH_RUNTIME, enginesDsh, { includePrerelease: true }))
+  const nextMajor = `${String(Number(DSH_RUNTIME.split('.')[0]) + 1)}.0.0`
+  check(`engines.dsh ${enginesDsh} rejects dsh ${nextMajor}`,
+    satisfies(nextMajor, enginesDsh, { includePrerelease: true }) === false)
+}
 
 const dshPeers = Object.entries(manifest.peerDependencies ?? {})
   .filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
@@ -432,8 +443,8 @@ const rejoined = paginatedCards
 check('the cards together carry the whole answer once', rejoined === longAnswer)
 
 // A real turn whose answer shows a local screenshot must still be delivered:
-// the image becomes a link through the plugin's local image route, and the
-// route must actually serve the file the relative path resolved to.
+// the image becomes a file: link resolved against the session's working
+// directory, rather than a raw image the card would reject.
 const imageCtx = stubHostCtx({ titles })
 host.apply(imageCtx, host.Config({ enabled: true, webhook: 'https://open.feishu.cn/open-apis/bot/v2/hook/stub' }))
 const beforeImage = sent.length
@@ -462,7 +473,7 @@ const primitives = { Button: () => null, Switch: () => null }
 const clientExports = module.factory((id) => {
   if (id === 'react') return reactStub
   if (id === 'react/jsx-runtime') return jsxRuntime
-  if (id === '@deepseek-ai/dsh-client-ui-primitives') return primitives
+  if (id === '@deepseek-ai/dsh-client-ui-primitives/client' || id === '@deepseek-ai/dsh-client-ui-primitives') return primitives
   throw new Error('unexpected require: ' + id)
 })
 check('client injects slots + configForms', JSON.stringify(clientExports.inject) === JSON.stringify(['slots', 'configForms']))
