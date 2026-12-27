@@ -6,7 +6,7 @@
 
 ## 使用要求
 
-- DeepSeek Harness `0.3.0-rc.5` 或兼容版本（`0.3.x`）。
+- DeepSeek Harness `0.4.0-rc.1` 或兼容版本（`0.4.x`）。
 - Node.js `22.19+`。
 - 在 Web 设置中配置飞书自定义机器人 Webhook。
 
@@ -120,6 +120,12 @@ Webhook 属于敏感设置（Config 中声明为 `role('secret')`），保存后
 
 
 ## 从旧版本升级
+
+### 从 0.3.14 升级到 0.3.15
+
+- 适配 DeepSeek Harness `0.4.0-rc.1`：`engines.dsh` 改为 `^0.4.0-rc.1`；`@deepseek-ai/dsh-settings` peer 与各 `@deepseek-ai/dsh-*` devDependencies 升到 `^0.4.0-rc.1`；`@deepseek-ai/cordis` 升到 `^4.3.0`，`@deepseek-ai/schemastery` 升到 `^3.21.0`。
+- 对照 `0.3.0-rc.5 → 0.4.0-rc.1` 的升级说明，检查了插件用到的 settings、webServer、`session/event`、sessionTitle、`approval/request` 与客户端 `settings.section` 接口，没有需要改写的破坏性变更；业务代码与通知行为不变，`lib/` 无需改动。
+- 不再兼容 DSH `0.3.x`；升级后需重装插件并重启 DSH。
 
 ### 从 0.3.13 升级到 0.3.14
 

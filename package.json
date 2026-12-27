@@ -1,6 +1,6 @@
 {
   "name": "dsh-feishu-notifier",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "在智能体请求批准、等待你回答或一轮对话结束时，向飞书自定义机器人推送 Markdown 卡片通知，卡片会显示所属会话名称，长输出会自动拆成多条连续卡片发送；Webhook 以密钥形式保存在 DSH 设置中，可在设置页就地发送测试消息。",
   "icon": "./icon.svg",
   "license": "MIT",
@@ -16,7 +16,7 @@
   "packageManager": "pnpm@11.7.0",
   "engines": {
     "node": ">=22.19.0",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "main": "lib/index.js",
   "exports": {
@@ -63,24 +63,24 @@
     "pack:check": "pnpm pack --dry-run"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1",
-    "@deepseek-ai/dsh-settings": "^0.3.0-rc.5"
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-settings": "^0.4.0-rc.1"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.20.1"
+    "@deepseek-ai/schemastery": "^3.21.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1",
-    "@deepseek-ai/dsh-agent": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-api-remotes": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-client-ui-settings": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-session": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-settings": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-user-approval": "^0.3.0-rc.5",
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-agent": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-api-remotes": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-session": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-settings": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-user-approval": "^0.4.0-rc.1",
     "@types/node": "^26.4.0",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
